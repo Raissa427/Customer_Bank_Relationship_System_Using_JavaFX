@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="day13.javafx.customer_bank_relationship_system_ui.controller.CustomerDashboardController"
+            style="-fx-background-color: #1a1a2e;">
+
+    <!-- ── TOP NAV ── -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16"
+              style="-fx-background-color: #0f3460; -fx-padding: 14 24;">
+            <Label text="🏦" style="-fx-font-size: 22;"/>
+            <Label text="Customer Bank System"
+                   style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="welcomeLabel" text="Welcome"
+                   style="-fx-text-fill: #94a3b8; -fx-font-size: 12;"/>
+            <Button fx:id="logoutBtn" text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #e94560; -fx-text-fill: white;
+                           -fx-background-radius: 6; -fx-padding: 6 16; -fx-cursor: hand;
+                           -fx-font-size: 12;"/>
+        </HBox>
+    </top>
+
+    <!-- ── MAIN CONTENT ── -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background-color: #1a1a2e; -fx-background: #1a1a2e;">
+            <VBox spacing="20" style="-fx-padding: 24;">
+
+                <!-- Row 1: Accounts + Open Account -->
+                <HBox spacing="20">
+
+                    <!-- My Accounts -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: #16213e; -fx-background-radius: 12; -fx-padding: 18;">
+                        <Label text="My Accounts"
+                               style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+                        <TableView fx:id="accountsTable" prefHeight="180"
+                                   style="-fx-background-color: #0f3460; -fx-border-color: #334155; -fx-border-radius: 8;">
+                            <columns>
+                                <TableColumn fx:id="colAccNumber" text="Account #" prefWidth="120"
+                                             style="-fx-text-fill: #e2e8f0;"/>
+                                <TableColumn fx:id="colAccType" text="Type" prefWidth="90"/>
+                                <TableColumn fx:id="colAccBalance" text="Balance ($)" prefWidth="110"/>
+                            </columns>
+                            <placeholder>
+                                <Label text="No accounts yet." style="-fx-text-fill: #94a3b8;"/>
+                            </placeholder>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Open Account -->
+                    <VBox spacing="10" minWidth="220"
+                          style="-fx-background-color: #16213e; -fx-background-radius: 12; -fx-padding: 18;">
+                        <Label text="Open New Account"
+                               style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+                        <Label text="Account Type" style="-fx-text-fill: #94a3b8; -fx-font-size: 11;"/>
+                        <ComboBox fx:id="accountTypeCombo" maxWidth="Infinity"
+                                  style="-fx-background-color: #0f3460; -fx-text-fill: #e2e8f0;"/>
+                        <Label text="Initial Deposit ($)" style="-fx-text-fill: #94a3b8; -fx-font-size: 11;"/>
+                        <TextField fx:id="initialDepositField" promptText="Min $100 for Savings"
+                                   style="-fx-background-color: #0f3460; -fx-text-fill: #e2e8f0;
+                                          -fx-prompt-text-fill: #475569; -fx-background-radius: 6;
+                                          -fx-border-color: #334155; -fx-border-radius: 6; -fx-padding: 8 10;"/>
+                        <Button text="Open Account" onAction="#handleOpenAccount" maxWidth="Infinity"
+                                style="-fx-background-color: #e94560; -fx-text-fill: white;
+                                       -fx-background-radius: 6; -fx-padding: 9 0; -fx-cursor: hand;"/>
+                        <Label fx:id="openAccMsg" text="" wrapText="true"
+                               style="-fx-font-size: 11;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Row 2: Deposit + Withdraw + Transfer -->
+                <HBox spacing="20">
+
+                    <!-- Deposit -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: #16213e; -fx-background-radius: 12; -fx-padding: 18;">
+                        <Label text="💰 Deposit"
+                               style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+                        <Label text="Account" style="-fx-text-fill: #94a3b8; -fx-font-size: 11;"/>
+                        <ComboBox fx:id="depositAccCombo" maxWidth="Infinity"
+                                  style="-fx-background-color: #0f3460; -fx-text-fill: #e2e8f0;"/>
+                        <Label text="Amount ($)" style="-fx-text-fill: #94a3b8; -fx-font-size: 11;"/>
+                        <TextField fx:id="depositAmountField" promptText="0.00"
+                                   style="-fx-background-color: #0f3460; -fx-text-fill: #e2e8f0;
+                                          -fx-prompt-text-fill: #475569; -fx-background-radius: 6;
+                                          -fx-border-color: #334155; -fx-border-radius: 6; -fx-padding: 8 10;"/>
+                        <Button text="Deposit" onAction="#handleDeposit" maxWidth="Infinity"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white;
+                                       -fx-background-radius: 6; -fx-padding: 9 0; -fx-cursor: hand;"/>
+                        <Label fx:id="depositMsg" text="" wrapText="true" style="-fx-font-size: 11;"/>
+                    </VBox>
+
+                    <!-- Withdraw -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: #16213e; -fx-background-radius: 12; -fx-padding: 18;">
+                        <Label text="💸 Withdraw"
+                               style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+                        <Label text="Account" style="-fx-text-fill: #94a3b8; -fx-font-size: 11;"/>
+                        <ComboBox fx:id="withdrawAccCombo" maxWidth="Infinity"
+                                  style="-fx-background-color: #0f3460; -fx-text-fill: #e2e8f0;"/>
+                        <Label text="Amount ($)" style="-fx-text-fill: #94a3b8; -fx-font-size: 11;"/>
+                        <TextField fx:id="withdrawAmountField" promptText="0.00"
+                                   style="-fx-background-color: #0f3460; -fx-text-fill: #e2e8f0;
+                                          -fx-prompt-text-fill: #475569; -fx-background-radius: 6;
+                                          -fx-border-color: #334155; -fx-border-radius: 6; -fx-padding: 8 10;"/>
+                        <Button text="Withdraw" onAction="#handleWithdraw" maxWidth="Infinity"
+                                style="-fx-background-color: #e67e22; -fx-text-fill: white;
+                                       -fx-background-radius: 6; -fx-padding: 9 0; -fx-cursor: hand;"/>
+                        <Label fx:id="withdrawMsg" text="" wrapText="true" style="-fx-font-size: 11;"/>
+                    </VBox>
+
+                    <!-- Transfer -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: #16213e; -fx-background-radius: 12; -fx-padding: 18;">
+                        <Label text="🔄 Transfer"
+                               style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+                        <Label text="From Account" style="-fx-text-fill: #94a3b8; -fx-font-size: 11;"/>
+                        <ComboBox fx:id="transferFromCombo" maxWidth="Infinity"
+                                  style="-fx-background-color: #0f3460; -fx-text-fill: #e2e8f0;"/>
+                        <Label text="To Account #" style="-fx-text-fill: #94a3b8; -fx-font-size: 11;"/>
+                        <TextField fx:id="transferToField" promptText="e.g. ACC1001"
+                                   style="-fx-background-color: #0f3460; -fx-text-fill: #e2e8f0;
+                                          -fx-prompt-text-fill: #475569; -fx-background-radius: 6;
+                                          -fx-border-color: #334155; -fx-border-radius: 6; -fx-padding: 8 10;"/>
+                        <Label text="Amount ($)" style="-fx-text-fill: #94a3b8; -fx-font-size: 11;"/>
+                        <TextField fx:id="transferAmountField" promptText="0.00"
+                                   style="-fx-background-color: #0f3460; -fx-text-fill: #e2e8f0;
+                                          -fx-prompt-text-fill: #475569; -fx-background-radius: 6;
+                                          -fx-border-color: #334155; -fx-border-radius: 6; -fx-padding: 8 10;"/>
+                        <Button text="Transfer" onAction="#handleTransfer" maxWidth="Infinity"
+                                style="-fx-background-color: #8e44ad; -fx-text-fill: white;
+                                       -fx-background-radius: 6; -fx-padding: 9 0; -fx-cursor: hand;"/>
+                        <Label fx:id="transferMsg" text="" wrapText="true" style="-fx-font-size: 11;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Row 3: Transaction History -->
+                <VBox spacing="10"
+                      style="-fx-background-color: #16213e; -fx-background-radius: 12; -fx-padding: 18;">
+                    <Label text="📋 My Transaction History"
+                           style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+                    <TableView fx:id="txTable" prefHeight="220"
+                               style="-fx-background-color: #0f3460; -fx-border-color: #334155; -fx-border-radius: 8;">
+                        <columns>
+                            <TableColumn fx:id="colTxDate" text="Date &amp; Time" prefWidth="160"/>
+                            <TableColumn fx:id="colTxType" text="Type" prefWidth="110"/>
+                            <TableColumn fx:id="colTxAmount" text="Amount ($)" prefWidth="110"/>
+                            <TableColumn fx:id="colTxBalance" text="Balance After ($)" prefWidth="130"/>
+                            <TableColumn fx:id="colTxDesc" text="Description" prefWidth="260"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No transactions yet." style="-fx-text-fill: #94a3b8;"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
