@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="day13.javafx.customer_bank_relationship_system_ui.controller.BankDashboardController"
+            style="-fx-background-color: #1a1a2e;">
+
+    <!-- ── TOP NAV ── -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16"
+              style="-fx-background-color: #0f3460; -fx-padding: 14 24;">
+            <Label text="🏦" style="-fx-font-size: 22;"/>
+            <Label text="Bank Admin Dashboard"
+                   style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statsLabel" text=""
+                   style="-fx-text-fill: #94a3b8; -fx-font-size: 11;"/>
+            <Button text="Refresh" onAction="#handleRefresh"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white;
+                           -fx-background-radius: 6; -fx-padding: 6 14; -fx-cursor: hand; -fx-font-size: 12;"/>
+            <Button fx:id="logoutBtn" text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #e94560; -fx-text-fill: white;
+                           -fx-background-radius: 6; -fx-padding: 6 16; -fx-cursor: hand; -fx-font-size: 12;"/>
+        </HBox>
+    </top>
+
+    <!-- ── MAIN ── -->
+    <center>
+        <SplitPane dividerPositions="0.45"
+                   style="-fx-background-color: #1a1a2e; -fx-padding: 20;">
+
+            <!-- LEFT: Customers -->
+            <VBox spacing="14" style="-fx-background-color: #16213e; -fx-background-radius: 12; -fx-padding: 18;">
+
+                <Label text="👥 Registered Customers"
+                       style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+
+                <!-- Search bar -->
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchField" promptText="Search by ID or username..."
+                               HBox.hgrow="ALWAYS"
+                               style="-fx-background-color: #0f3460; -fx-text-fill: #e2e8f0;
+                                      -fx-prompt-text-fill: #475569; -fx-background-radius: 6;
+                                      -fx-border-color: #334155; -fx-border-radius: 6; -fx-padding: 8 10;"/>
+                    <Button text="Search" onAction="#handleSearch"
+                            style="-fx-background-color: #e94560; -fx-text-fill: white;
+                                   -fx-background-radius: 6; -fx-padding: 8 14; -fx-cursor: hand;"/>
+                    <Button text="Clear" onAction="#handleClearSearch"
+                            style="-fx-background-color: #334155; -fx-text-fill: #e2e8f0;
+                                   -fx-background-radius: 6; -fx-padding: 8 14; -fx-cursor: hand;"/>
+                </HBox>
+                <Label fx:id="searchMsg" text="" style="-fx-text-fill: #e74c3c; -fx-font-size: 11;"/>
+
+                <TableView fx:id="customersTable" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: #0f3460; -fx-border-color: #334155; -fx-border-radius: 8;">
+                    <columns>
+                        <TableColumn fx:id="colCustId" text="ID" prefWidth="90"/>
+                        <TableColumn fx:id="colCustName" text="Full Name" prefWidth="140"/>
+                        <TableColumn fx:id="colCustEmail" text="Email" prefWidth="170"/>
+                        <TableColumn fx:id="colCustPhone" text="Phone" prefWidth="110"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No customers registered." style="-fx-text-fill: #94a3b8;"/>
+                    </placeholder>
+                </TableView>
+
+                <!-- Customer accounts detail -->
+                <Label fx:id="detailLabel" text="Select a customer to view accounts"
+                       style="-fx-text-fill: #94a3b8; -fx-font-size: 12;"/>
+                <TableView fx:id="detailAccountsTable" prefHeight="160"
+                           style="-fx-background-color: #0f3460; -fx-border-color: #334155; -fx-border-radius: 8;">
+                    <columns>
+                        <TableColumn fx:id="colDetAccNum" text="Account #" prefWidth="110"/>
+                        <TableColumn fx:id="colDetAccType" text="Type" prefWidth="90"/>
+                        <TableColumn fx:id="colDetAccBalance" text="Balance ($)" prefWidth="110"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No accounts." style="-fx-text-fill: #94a3b8;"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- RIGHT: All Transactions -->
+            <VBox spacing="14" style="-fx-background-color: #16213e; -fx-background-radius: 12; -fx-padding: 18;">
+                <Label text="📊 All Transactions (Bank View)"
+                       style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+                <TableView fx:id="allTxTable" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: #0f3460; -fx-border-color: #334155; -fx-border-radius: 8;">
+                    <columns>
+                        <TableColumn fx:id="colAllTxDate" text="Date &amp; Time" prefWidth="155"/>
+                        <TableColumn fx:id="colAllTxType" text="Type" prefWidth="110"/>
+                        <TableColumn fx:id="colAllTxAmount" text="Amount ($)" prefWidth="110"/>
+                        <TableColumn fx:id="colAllTxBalance" text="Balance After ($)" prefWidth="130"/>
+                        <TableColumn fx:id="colAllTxDesc" text="Description" prefWidth="220"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No transactions yet." style="-fx-text-fill: #94a3b8;"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+        </SplitPane>
+    </center>
+</BorderPane>
